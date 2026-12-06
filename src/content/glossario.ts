@@ -1,0 +1,111 @@
+export type Cat = 'Fundamentos' | 'Estruturas lineares' | 'Hashing' | 'Árvores' | 'Grafos' | 'Paradigmas' | 'Sistemas' | 'Java e JVM'
+/** `mod`: ids de módulos onde o termo é tratado (validado por scripts/verificar.mjs). O texto aceita `código` e **negrito**. */
+export interface Termo { termo: string; def: string; cat: Cat; mod: string[]; alias?: string }
+
+export const glossario: Termo[] = [
+  // Fundamentos
+  { termo: 'Big-O', alias: 'notação assintótica', cat: 'Fundamentos', mod: ['complexidade'], def: 'Limite superior do crescimento do custo com o tamanho da entrada `n`, ignorando constantes e termos de ordem inferior. O(n²) diz «no máximo quadrático», não «exactamente quadrático».' },
+  { termo: 'Θ (theta)', cat: 'Fundamentos', mod: ['complexidade'], def: 'Limite justo: o custo cresce exactamente a essa taxa, por cima e por baixo. Ordenar por comparações é Θ(n log n) no pior caso.' },
+  { termo: 'Ω (omega)', cat: 'Fundamentos', mod: ['complexidade', 'ordenacao'], def: 'Limite inferior. Qualquer ordenação baseada em comparações é Ω(n log n) no pior caso, porque tem de distinguir n! permutações.' },
+  { termo: 'Custo amortizado', cat: 'Fundamentos', mod: ['complexidade', 'arrays', 'union-find'], def: 'Custo médio por operação ao longo de uma sequência no pior caso, sem assumir nada sobre a entrada. `ArrayList.add` é O(1) amortizado: as cópias raras diluem-se nas inserções baratas.' },
+  { termo: 'Caso médio', cat: 'Fundamentos', mod: ['complexidade', 'hash'], def: 'Custo esperado sob um modelo probabilístico da entrada (ou do próprio algoritmo, se for aleatorizado). Difere de amortizado, que é uma garantia de pior caso sobre sequências.' },
+  { termo: 'Complexidade de espaço', cat: 'Fundamentos', mod: ['complexidade'], def: 'Memória adicional usada em função de `n`. Conta a pilha de recursão: uma DFS recursiva usa O(profundidade) mesmo sem estruturas auxiliares.' },
+  { termo: 'In-place', cat: 'Fundamentos', mod: ['ordenacao', 'arrays'], def: 'Algoritmo que usa O(1) (ou O(log n)) de memória extra, alterando a própria entrada. Quicksort é in-place; merge sort clássico não.' },
+  { termo: 'Estabilidade (ordenação)', cat: 'Fundamentos', mod: ['ordenacao'], def: 'Uma ordenação é estável se elementos com chaves iguais mantêm a ordem relativa original. Essencial para ordenar por vários critérios em passagens sucessivas.' },
+  { termo: 'Invariante', cat: 'Fundamentos', mod: ['ordenacao', 'arvores', 'heaps'], def: 'Propriedade que é verdadeira antes e depois de cada passo (de um ciclo ou de uma operação). É a ferramenta para provar correcção: «`a[0..i)` está ordenado».' },
+  { termo: 'Localidade de cache', cat: 'Fundamentos', mod: ['complexidade', 'arrays', 'listas'], def: 'Tendência de acessos consecutivos tocarem memória próxima. Arrays contíguos aproveitam a cache da CPU; estruturas com ponteiros dispersos sofrem cache misses.' },
+
+  // Estruturas lineares
+  { termo: 'Array dinâmico', cat: 'Estruturas lineares', mod: ['arrays'], def: 'Array que cresce geometricamente quando enche, dando `add` no fim em O(1) amortizado. É o `ArrayList`.' },
+  { termo: 'Soma de prefixos', cat: 'Estruturas lineares', mod: ['arrays', 'range-queries'], def: 'Array `p` com `p[i] = a[0] + … + a[i-1]`. Responde à soma de qualquer intervalo em O(1) com `p[r] - p[l]`, desde que o array não mude.' },
+  { termo: 'Lista ligada', cat: 'Estruturas lineares', mod: ['listas'], def: 'Sequência de nós em que cada um aponta para o seguinte (e para o anterior, se for dupla). Inserção/remoção O(1) dado o nó; acesso por índice O(n).' },
+  { termo: 'Nó sentinela', alias: 'dummy node', cat: 'Estruturas lineares', mod: ['listas', 'cache'], def: 'Nó artificial no início ou no fim de uma lista que elimina os casos especiais de lista vazia e de cabeça/cauda.' },
+  { termo: 'Pilha', alias: 'stack, LIFO', cat: 'Estruturas lineares', mod: ['pilhas-filas'], def: 'O último a entrar é o primeiro a sair. Em Java usa-se `ArrayDeque` (`push`/`pop`), não a classe legada `Stack`.' },
+  { termo: 'Fila', alias: 'queue, FIFO', cat: 'Estruturas lineares', mod: ['pilhas-filas', 'grafos'], def: 'O primeiro a entrar é o primeiro a sair. Base da BFS e de qualquer processamento por ordem de chegada.' },
+  { termo: 'Deque', cat: 'Estruturas lineares', mod: ['pilhas-filas', 'sparse-deque'], def: 'Fila de duas pontas: inserção e remoção O(1) em ambos os extremos. `ArrayDeque` implementa-a com um array circular.' },
+  { termo: 'Pilha monótona', cat: 'Estruturas lineares', mod: ['pilhas-filas'], def: 'Pilha mantida em ordem crescente ou decrescente; cada elemento entra e sai no máximo uma vez, dando O(n) total em problemas de «próximo maior».' },
+  { termo: 'Deque monótono', cat: 'Estruturas lineares', mod: ['sparse-deque'], def: 'Deque em ordem monótona que dá o máximo (ou mínimo) de uma janela deslizante em O(1) amortizado por passo.' },
+  { termo: 'Dois ponteiros', cat: 'Estruturas lineares', mod: ['padroes', 'listas'], def: 'Técnica com dois índices que avançam de forma coordenada (das pontas para o centro, ou rápido/lento) para evitar o ciclo duplo O(n²).' },
+  { termo: 'Janela deslizante', cat: 'Estruturas lineares', mod: ['padroes', 'rate-limiting'], def: 'Intervalo contíguo `[l, r)` que se desloca sobre a sequência, actualizando o estado de forma incremental em vez de o recalcular.' },
+
+  // Hashing
+  { termo: 'Função de hash', cat: 'Hashing', mod: ['hash'], def: 'Função determinística que mapeia uma chave para um inteiro. Uma boa função espalha as chaves uniformemente; em Java é `hashCode()`, que tem de ser coerente com `equals()`.' },
+  { termo: 'Colisão', cat: 'Hashing', mod: ['hash'], def: 'Duas chaves diferentes caem no mesmo bucket. Resolve-se por encadeamento (lista/árvore por bucket) ou por endereçamento aberto (procurar outra posição).' },
+  { termo: 'Factor de carga', alias: 'load factor', cat: 'Hashing', mod: ['hash'], def: 'Razão entre entradas e capacidade. O `HashMap` redimensiona quando ultrapassa 0,75, o que mantém as cadeias curtas.' },
+  { termo: 'Rehash', cat: 'Hashing', mod: ['hash'], def: 'Redistribuição de todas as entradas numa tabela maior. Custa O(n), mas como a capacidade duplica, o custo amortizado por inserção continua O(1).' },
+  { termo: 'Endereçamento aberto', cat: 'Hashing', mod: ['hash'], def: 'Estratégia de colisões em que todas as entradas vivem no próprio array e uma colisão leva a sondar outras posições. Melhor localidade de cache que o encadeamento.' },
+  { termo: 'Hashing consistente', cat: 'Hashing', mod: ['hashing-consistente', 'design-sistemas'], def: 'Esquema que coloca nós e chaves num anel; adicionar ou remover um nó move apenas cerca de K/N chaves, em vez de quase todas como em `hash mod N`.' },
+  { termo: 'Nó virtual', alias: 'vnode', cat: 'Hashing', mod: ['hashing-consistente'], def: 'Cada servidor físico aparece em várias posições do anel, para a carga ficar uniforme e a saída de um nó se repartir por muitos.' },
+  { termo: 'Rolling hash', cat: 'Hashing', mod: ['strings'], def: 'Hash de uma janela que se actualiza em O(1) ao deslizar um carácter. É o núcleo do Rabin-Karp.' },
+
+  // Árvores
+  { termo: 'BST', alias: 'árvore binária de pesquisa', cat: 'Árvores', mod: ['arvores'], def: 'Árvore binária em que, para cada nó, a subárvore esquerda tem chaves menores e a direita maiores. Operações O(altura): O(log n) se equilibrada, O(n) se degenerada.' },
+  { termo: 'Árvore equilibrada', cat: 'Árvores', mod: ['arvores'], def: 'Árvore de pesquisa que garante altura O(log n) com rotações após inserções e remoções. AVL e vermelho-preta são as mais comuns.' },
+  { termo: 'Rotação', cat: 'Árvores', mod: ['arvores'], def: 'Reorganização local de três ponteiros que muda alturas preservando a ordem in-order. É a operação básica de reequilíbrio.' },
+  { termo: 'AVL', cat: 'Árvores', mod: ['arvores'], def: 'Árvore equilibrada em que as alturas das duas subárvores de qualquer nó diferem no máximo 1. Mais rígida que a vermelho-preta: pesquisas ligeiramente mais rápidas, mais rotações.' },
+  { termo: 'Vermelho-preta', alias: 'red-black tree', cat: 'Árvores', mod: ['arvores', 'hash'], def: 'Árvore equilibrada por regras de cor, com altura no máximo 2·log₂(n+1). É a estrutura por trás de `TreeMap` e dos buckets longos do `HashMap`.' },
+  { termo: 'Travessia in-order', cat: 'Árvores', mod: ['arvores'], def: 'Visitar esquerda, nó, direita. Numa BST devolve as chaves por ordem crescente.' },
+  { termo: 'Heap binário', cat: 'Árvores', mod: ['heaps'], def: 'Árvore binária completa guardada num array em que cada pai é menor ou igual aos filhos (min-heap). Mínimo em O(1), inserir e extrair em O(log n).' },
+  { termo: 'Sift-up / sift-down', cat: 'Árvores', mod: ['heaps'], def: 'Subir ou descer um elemento por trocas com o pai ou com o menor filho até a invariante do heap ser restabelecida.' },
+  { termo: 'Fila de prioridade', cat: 'Árvores', mod: ['heaps', 'caminhos'], def: 'Tipo abstracto que devolve sempre o elemento de maior prioridade. `PriorityQueue` implementa-o com um heap binário.' },
+  { termo: 'Trie', alias: 'árvore de prefixos', cat: 'Árvores', mod: ['trie'], def: 'Árvore em que cada aresta é um carácter e cada caminho desde a raiz é um prefixo. Pesquisa em O(L), independente do número de chaves.' },
+  { termo: 'Árvore de segmentos', alias: 'segment tree', cat: 'Árvores', mod: ['range-queries'], def: 'Árvore em que cada nó guarda o agregado de um intervalo. Consulta e actualização em O(log n) para qualquer operação associativa.' },
+  { termo: 'Fenwick', alias: 'BIT, binary indexed tree', cat: 'Árvores', mod: ['range-queries'], def: 'Array que codifica somas parciais usando o bit menos significativo do índice. Somas de prefixo e actualizações pontuais em O(log n) com muito pouco código.' },
+  { termo: 'Lazy propagation', cat: 'Árvores', mod: ['range-queries'], def: 'Adiar actualizações de intervalo numa árvore de segmentos, guardando-as no nó e empurrando-as para os filhos só quando necessário.' },
+  { termo: 'Sparse table', cat: 'Árvores', mod: ['sparse-deque'], def: 'Tabela de potências de dois pré-calculada em O(n log n) que responde a mínimo/máximo de intervalo em O(1) sobre dados imutáveis.' },
+  { termo: 'B-tree', cat: 'Árvores', mod: ['skiplist-btree-lsm'], def: 'Árvore de pesquisa com muitos filhos por nó, desenhada para minimizar leituras de disco. Base dos índices das bases de dados relacionais.' },
+  { termo: 'Quadtree', cat: 'Árvores', mod: ['geo'], def: 'Árvore que divide o plano recursivamente em quatro quadrantes; permite pesquisas por região sem percorrer todos os pontos.' },
+
+  // Grafos
+  { termo: 'Lista de adjacência', cat: 'Grafos', mod: ['grafos'], def: 'Representação em que cada vértice guarda a lista dos seus vizinhos. Ocupa O(V + E), ideal para grafos esparsos.' },
+  { termo: 'BFS', alias: 'pesquisa em largura', cat: 'Grafos', mod: ['grafos'], def: 'Explora o grafo por camadas com uma fila. Dá o caminho com menos arestas em grafos não pesados, em O(V + E).' },
+  { termo: 'DFS', alias: 'pesquisa em profundidade', cat: 'Grafos', mod: ['grafos', 'backtracking'], def: 'Explora um ramo até ao fim antes de recuar. Base da detecção de ciclos, da ordenação topológica e das componentes fortemente conexas.' },
+  { termo: 'Ordenação topológica', cat: 'Grafos', mod: ['grafos'], def: 'Ordem linear dos vértices de um grafo dirigido acíclico em que cada aresta vai de trás para a frente. Só existe se não houver ciclos.' },
+  { termo: 'DAG', alias: 'grafo dirigido acíclico', cat: 'Grafos', mod: ['grafos', 'dp'], def: 'Grafo dirigido sem ciclos. Modela dependências; programação dinâmica é, no fundo, percorrer um DAG de subproblemas.' },
+  { termo: 'Dijkstra', cat: 'Grafos', mod: ['caminhos'], def: 'Caminhos mínimos a partir de uma origem com pesos não negativos, usando uma fila de prioridade. O((V + E) log V) com heap binário.' },
+  { termo: 'Relaxamento', cat: 'Grafos', mod: ['caminhos', 'grafos-avancados'], def: 'Testar se passar por uma aresta `u→v` melhora a distância conhecida de `v` e, se sim, actualizá-la. Operação central de Dijkstra e Bellman-Ford.' },
+  { termo: 'Bellman-Ford', cat: 'Grafos', mod: ['caminhos', 'grafos-avancados'], def: 'Caminhos mínimos com pesos negativos em O(V·E); detecta ciclos de peso negativo.' },
+  { termo: 'A*', cat: 'Grafos', mod: ['caminhos'], def: 'Dijkstra guiado por uma heurística que estima a distância ao destino. Com heurística admissível encontra o óptimo explorando menos nós.' },
+  { termo: 'Union-Find', alias: 'DSU, conjuntos disjuntos', cat: 'Grafos', mod: ['union-find'], def: 'Estrutura que mantém uma partição e responde a «estão no mesmo conjunto?» e «juntar» em tempo quase constante amortizado.' },
+  { termo: 'Compressão de caminho', cat: 'Grafos', mod: ['union-find'], def: 'Durante `find`, ligar os nós visitados directamente (ou mais perto) da raiz, achatando a árvore para as consultas seguintes.' },
+  { termo: 'MST', alias: 'árvore de cobertura mínima', cat: 'Grafos', mod: ['union-find', 'grafos-avancados'], def: 'Subconjunto de arestas que liga todos os vértices com peso total mínimo e sem ciclos. Calcula-se com Kruskal ou Prim.' },
+  { termo: 'SCC', alias: 'componente fortemente conexa', cat: 'Grafos', mod: ['grafos-avancados'], def: 'Conjunto máximo de vértices de um grafo dirigido em que cada um alcança todos os outros.' },
+
+  // Paradigmas
+  { termo: 'Pesquisa binária', cat: 'Paradigmas', mod: ['ordenacao'], def: 'Reduzir o espaço de pesquisa para metade a cada passo, em O(log n). Aplica-se a qualquer predicado monótono, não só a arrays ordenados.' },
+  { termo: 'Divisão e conquista', cat: 'Paradigmas', mod: ['ordenacao'], def: 'Partir o problema em subproblemas independentes, resolvê-los recursivamente e combinar. Merge sort e quicksort são os exemplos clássicos.' },
+  { termo: 'Quickselect', cat: 'Paradigmas', mod: ['ordenacao'], def: 'Encontrar o k-ésimo menor elemento em O(n) médio usando a partição do quicksort, sem ordenar tudo.' },
+  { termo: 'Programação dinâmica', alias: 'DP', cat: 'Paradigmas', mod: ['dp', 'dp-avancada'], def: 'Resolver um problema combinando soluções de subproblemas que se repetem, guardando cada resultado uma única vez.' },
+  { termo: 'Memoização', cat: 'Paradigmas', mod: ['dp'], def: 'DP de cima para baixo: recursão que guarda em cache o resultado de cada estado já calculado.' },
+  { termo: 'Tabulação', cat: 'Paradigmas', mod: ['dp'], def: 'DP de baixo para cima: preencher uma tabela por uma ordem que garante que as dependências já estão calculadas.' },
+  { termo: 'Subestrutura óptima', cat: 'Paradigmas', mod: ['dp', 'gananciosos'], def: 'A solução óptima do problema contém soluções óptimas dos subproblemas. Condição necessária para DP e para algoritmos gananciosos.' },
+  { termo: 'Algoritmo ganancioso', alias: 'greedy', cat: 'Paradigmas', mod: ['gananciosos'], def: 'Faz em cada passo a escolha localmente melhor e nunca volta atrás. Só é correcto quando se prova que a escolha local leva ao óptimo global.' },
+  { termo: 'Backtracking', cat: 'Paradigmas', mod: ['backtracking', 'padroes'], def: 'Construir soluções passo a passo e desfazer a última escolha quando deixa de poder levar a uma solução válida.' },
+  { termo: 'Poda', alias: 'pruning', cat: 'Paradigmas', mod: ['backtracking'], def: 'Abandonar cedo um ramo da pesquisa que comprovadamente não leva a uma solução (ou a uma melhor que a já encontrada).' },
+  { termo: 'Bitmask', cat: 'Paradigmas', mod: ['bits', 'dp-avancada'], def: 'Inteiro usado como conjunto: o bit `i` indica se o elemento `i` pertence. Permite representar subconjuntos pequenos como estado de DP.' },
+  { termo: 'KMP', cat: 'Paradigmas', mod: ['strings'], def: 'Pesquisa de um padrão num texto em O(n + m), usando uma tabela de falhas que evita recomparar caracteres já vistos.' },
+
+  // Sistemas
+  { termo: 'LRU', cat: 'Sistemas', mod: ['cache'], def: 'Política de cache que despeja a entrada usada há mais tempo. Implementa-se em O(1) com um mapa mais uma lista duplamente ligada.' },
+  { termo: 'LFU', cat: 'Sistemas', mod: ['cache'], def: 'Política de cache que despeja a entrada menos frequentemente usada.' },
+  { termo: 'Bloom filter', cat: 'Sistemas', mod: ['probabilisticas'], def: 'Conjunto probabilístico compacto: responde «de certeza que não» ou «provavelmente sim». Tem falsos positivos, nunca falsos negativos.' },
+  { termo: 'Falso positivo', cat: 'Sistemas', mod: ['probabilisticas', 'heavy-hitters'], def: 'A estrutura afirma que um elemento está presente quando não está. É o preço que as estruturas probabilísticas pagam pela memória reduzida.' },
+  { termo: 'HyperLogLog', cat: 'Sistemas', mod: ['probabilisticas'], def: 'Estima o número de elementos distintos de um fluxo com poucos kilobytes e erro relativo de cerca de 1 a 2%.' },
+  { termo: 'Count-Min Sketch', cat: 'Sistemas', mod: ['heavy-hitters'], def: 'Matriz de contadores com várias funções de hash que estima frequências num fluxo; sobrestima, nunca subestima.' },
+  { termo: 'Heavy hitters', cat: 'Sistemas', mod: ['heavy-hitters'], def: 'Os elementos mais frequentes de um fluxo. Encontram-se com memória limitada usando Misra-Gries ou Count-Min Sketch com um heap.' },
+  { termo: 'Skip list', cat: 'Sistemas', mod: ['skiplist-btree-lsm', 'concorrencia'], def: 'Lista ordenada com níveis de atalhos escolhidos ao acaso; pesquisa O(log n) esperado. Base de `ConcurrentSkipListMap`.' },
+  { termo: 'LSM-tree', cat: 'Sistemas', mod: ['skiplist-btree-lsm'], def: 'Estrutura de armazenamento optimizada para escritas: acumula em memória, descarrega ficheiros ordenados imutáveis e funde-os em segundo plano (compactação).' },
+  { termo: 'Geohash', cat: 'Sistemas', mod: ['geo'], def: 'Codificação de latitude/longitude numa string em que prefixos comuns indicam, em geral, proximidade. Permite indexar posições com índices comuns.' },
+  { termo: 'Token bucket', cat: 'Sistemas', mod: ['rate-limiting'], def: 'Limitador de taxa em que fichas se acumulam a ritmo constante até uma capacidade; cada pedido gasta uma. Permite rajadas controladas.' },
+  { termo: 'Sharding', alias: 'particionamento', cat: 'Sistemas', mod: ['hashing-consistente', 'design-sistemas'], def: 'Dividir os dados por vários nós segundo uma chave, para escalar horizontalmente.' },
+
+  // Java e JVM
+  { termo: 'Boxing', cat: 'Java e JVM', mod: ['complexidade', 'arrays'], def: 'Embrulhar um primitivo (`int`) num objecto (`Integer`). Custa memória e indirecção; é a razão pela qual `int[]` bate `List<Integer>`.' },
+  { termo: 'equals / hashCode', cat: 'Java e JVM', mod: ['hash'], def: 'Contrato: objectos iguais segundo `equals` têm de ter o mesmo `hashCode`. Violá-lo faz as coleções de hash «perderem» entradas.' },
+  { termo: 'Comparable / Comparator', cat: 'Java e JVM', mod: ['ordenacao', 'arvores', 'heaps'], def: 'Ordem natural da classe (`compareTo`) e ordem externa passada à coleção ou ao `sort`. Têm de definir uma ordem total coerente.' },
+  { termo: 'Fail-fast', cat: 'Java e JVM', mod: ['arrays', 'concorrencia'], def: 'Iteradores que lançam `ConcurrentModificationException` quando detectam que a coleção foi alterada durante a iteração.' },
+  { termo: 'CAS', alias: 'compare-and-swap', cat: 'Java e JVM', mod: ['concorrencia'], def: 'Instrução atómica que escreve um valor só se o actual for o esperado. Base das estruturas sem locks e das classes `Atomic*`.' },
+  { termo: 'Thread virtual', cat: 'Java e JVM', mod: ['concorrencia'], def: 'Thread leve gerida pela JVM (final desde Java 21). Permite milhares de tarefas bloqueantes sem uma thread do sistema operativo por tarefa.' },
+  { termo: 'Record', cat: 'Java e JVM', mod: ['hash'], def: 'Classe de dados imutável com `equals`, `hashCode` e `toString` gerados a partir dos componentes. Boa candidata a chave de mapa.' },
+  { termo: 'JMH', cat: 'Java e JVM', mod: ['complexidade'], def: 'Java Microbenchmark Harness: a ferramenta do OpenJDK para medir desempenho tratando do aquecimento do JIT e da eliminação de código morto.' },
+]

@@ -42,8 +42,8 @@ function One({ b }: { b: Block }) {
             <tbody>{b.rows.map((r, i) => (
               <tr key={i} className="border-t border-line align-top">
                 <td className="px-3 py-2"><Rich text={r.op} /></td>
-                <td className="px-3 py-2 font-mono whitespace-nowrap text-accent">{r.avg}</td>
-                <td className="px-3 py-2 font-mono whitespace-nowrap">{r.worst}</td>
+                <td className={`px-3 py-2 font-mono text-accent ${b.head ? '' : 'whitespace-nowrap'}`}><Rich text={r.avg} /></td>
+                <td className={`px-3 py-2 font-mono ${b.head ? '' : 'whitespace-nowrap'}`}><Rich text={r.worst} /></td>
                 <td className="px-3 py-2 text-xs text-muted"><Rich text={r.note ?? ''} /></td>
               </tr>))}</tbody>
           </table>

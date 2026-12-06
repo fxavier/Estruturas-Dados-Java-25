@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 const dir = new URL('../laboratorio/src/main/java/eda/', import.meta.url)
 const out = {}
-for (const f of readdirSync(dir).filter(x => x.endsWith('.java'))) {
+for (const f of readdirSync(dir, { recursive: true }).filter(x => x.endsWith('.java')).sort()) { // recursive: inclui eda/adt/
   let name = null, buf = []
   for (const line of readFileSync(new URL(f, dir), 'utf8').split('\n')) {
     const m = line.match(/^\s*\/\/ >>> (\S+)/)

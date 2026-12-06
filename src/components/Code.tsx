@@ -16,6 +16,8 @@ function hl(code: string) {
 }
 export function Code({ code, title, file }: { code: string; title?: string; file?: string }) {
   const [ok, setOk] = useState(false)
+  const lines = code.split('\n').length, long = lines > 60 // ficheiros inteiros começam recolhidos
+  const [open, setOpen] = useState(false)
   return (
     <div className="card my-5 overflow-hidden">
       <div className="flex items-center gap-2 px-4 py-2 text-xs border-b border-line bg-panel text-muted">
@@ -24,7 +26,8 @@ export function Code({ code, title, file }: { code: string; title?: string; file
         {file && <span className="chip font-mono !text-[10px] hidden sm:inline-flex" title="Extraído do laboratório; compila e tem testes">✓ {file}</span>}
         <button className="ml-auto rounded-md px-2 py-0.5 hover:bg-accent-soft hover:text-accent" onClick={() => { void navigator.clipboard?.writeText(code); setOk(true); setTimeout(() => setOk(false), 1200) }}>{ok ? '✓ copiado' : 'copiar'}</button>
       </div>
-      <pre className="p-4 overflow-x-auto text-[13px] leading-6 font-mono" style={{ background: 'var(--code-bg)' }}><code>{hl(code)}</code></pre>
+      <pre className={`p-4 overflow-x-auto text-[13px] leading-6 font-mono ${long && !open ? 'max-h-[30rem] overflow-y-hidden' : ''}`} style={{ background: 'var(--code-bg)' }}><code>{hl(code)}</code></pre>
+      {long && <button className="w-full py-2 text-xs font-medium text-accent border-t border-line bg-panel hover:bg-accent-soft" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '▲ Recolher' : `▼ Mostrar tudo (${lines} linhas)`}</button>}
     </div>
   )
 }

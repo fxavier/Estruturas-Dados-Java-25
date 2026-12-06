@@ -31,5 +31,6 @@ import { m29 } from './m29-sparse-deque'
 import { m30 } from './m30-heavy-hitters'
 import { m31 } from './m31-rate-limiting'
 import { m32 } from './m32-design-sistemas'
-export const modules: Module[] = [m01, m02, m03, m04, m05, m06, m23, m24, m07, m08, m09, m10, m11, m12, m25, m13, m14, m15, m16, m17, m18, m29, m30, m31, m32, m19, m26, m27, m28, m20, m21, m22]
+import { m33 } from './m33-biblioteca-generica'
+export const modules: Module[] = [m01, m02, m03, m04, m05, m06, m23, m24, m07, m08, m09, m10, m11, m12, m25, m13, m14, m15, m16, m17, m18, m29, m30, m31, m32, m19, m26, m27, m28, m20, m21, m22, m33]
 export const parts = [...new Set(modules.map(m => m.part))]

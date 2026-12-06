@@ -28,3 +28,4 @@ O código usa apenas funcionalidades até Java 21 (records, `getLast()`, threads
 
 Copyright 2026, Feito por Xavier Francisco
 # Estruturas-Dados-Java-25
+# Estruturas-Dados-Java-25

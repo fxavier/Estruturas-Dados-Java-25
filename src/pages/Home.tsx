@@ -22,7 +22,7 @@ export function Home() {
       <section className="hero card p-6 sm:p-10 rise">
         <span className="chip">Tutorial interactivo · Java 25</span>
         <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">Estruturas de Dados e <span className="grad-text">Algoritmos</span></h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted leading-8">Dos fundamentos às estruturas de sistemas distribuídos: implementação testada em Java, visualizações passo a passo, casos reais e problemas de entrevista com o raciocínio até à solução. Fio condutor: um marketplace de entregas em Maputo.</p>
+        <p className="mt-4 max-w-2xl text-lg text-muted leading-8">Dos fundamentos às estruturas de sistemas distribuídos: implementação testada em Java 25, visualizações passo a passo, casos reais e problemas de entrevista com o raciocínio até à solução. Fio condutor: um marketplace de entregas em Maputo.</p>
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <Link to={`/m/${next.id}`} className="btn btn-primary !px-5 !py-2.5 !text-base">{nDone || last ? 'Continuar' : 'Começar'}: {next.title} →</Link>
           <Link to="/playground" className="btn !px-4 !py-2.5">🧪 Playground</Link>
